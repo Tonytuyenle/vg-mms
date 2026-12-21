@@ -10,6 +10,7 @@ Bản dùng chung cho cả phòng chạy trên nền Claude (artifact), đăng n
 
 ## Phân hệ
 
+- Phòng Marketing 3D: sa bàn văn phòng mô phỏng quy trình 7 bước (nhúng trực tiếp khi mở trên Claude).
 - Tổng quan: thẻ chỉ số, điểm KPI theo nhân sự, sản lượng theo thương hiệu, cảnh báo hạn.
 - Theo dõi nhân sự: lịch tháng, báo cáo và công việc theo từng ngày, toàn bộ việc trong tháng, KPI tháng của từng người.
 - Công việc: mã việc LK/TK-DES/MED/SOC-xxxx, giao → thực hiện → nộp minh chứng → nghiệm thu (≥ 80/100).
