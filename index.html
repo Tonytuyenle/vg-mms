@@ -452,7 +452,7 @@ const PR=[['p1','Khẩn'],['p2','Cao'],['p3','Bình thường'],['p4','Thấp']]
 const BRAND={LK:'Lock&King',TK:'Takin'};
 const TYPES={DES:'Design',MED:'Media',SOC:'Social Media',ONL:'Online',GT:'GT',QT:'Quản trị'};
 const ROLES={ceo:'CEO',tc:'Tài chính/KSNB',nv:'Nhân viên'};
-const SRC={count:'Đếm việc đã nghiệm thu',manual:'CEO nhập',ontime:'Tự tính: đúng hạn',quality:'Tự tính: đạt nghiệm thu',report:'Tự tính: báo cáo đúng hạn'};
+const SRC={count:'Đếm việc đã nghiệm thu',manual:'CEO nhập',ontime:'Tự tính: đúng hạn',quality:'Tự tính: đạt nghiệm thu',report:'Tự tính: báo cáo đúng hạn',coopvid:'Tự đếm: video tham gia quay/làm mẫu'};
 const OUT={video:'Video gốc',design:'Thiết kế',postv:'Lượt đăng video',posti:'Lượt đăng bài ảnh',seo:'Bài SEO',photo:'Bộ ảnh sản phẩm',live:'Livestream'};
 const RUB={
  video:{n:'Video',c:[['Hình',15],['Âm thanh',10],['Kịch bản',20],['Hook',15],['Thông tin',15],['Nhận diện',15],['CTA',10]],x:'Sai thông tin sản phẩm, giá, vi phạm quyền sử dụng nội dung'},
@@ -473,14 +473,14 @@ const EXTRA={viral:'Video viral tự nhiên',sk:'Sáng kiến',cd:'Chiến dịc
   targets:{video:{LK:32,TK:20},design:{LK:48,TK:30},postv:{LK:156,TK:104},posti:{LK:182,TK:78},seo:{LK:8,TK:8},photo:{LK:5,TK:3},live:{LK:20,TK:20}}};
  const K=(p,list)=>list.map((x,i)=>({id:p+(i+1),n:x[0],target:x[1],unit:x[2],w:x[3],src:x[4],out:x[5]||'',cap100:!!x[6]}));
  const S=(id,ord,name,title,role,type,brand,mkt,kpi)=>({id,ord,name,title,role,type,brand,mkt,report:role!=='ceo',uid:'',kpi});
- const social=(p,pg,v,im,seoW,ff,tf,vir,virW,lead)=>K(p,[[`Quản trị Facebook ${pg[0]} Page và TikTok ${pg[1]} kênh`,100,'%',20,'manual'],['Lượt đăng video đa nền tảng',v,'lượt',15,'count','postv'],['Lượt đăng bài hình ảnh',im,'lượt',10,'count','posti'],['Bài SEO website',8,'bài',seoW,'count','seo'],['Điều phối livestream',20,'buổi',10,'count','live'],['Follower Facebook tăng mới',ff,'follower',10,'manual'],['Follower TikTok tăng mới',tf,'follower',10,'manual'],['Video tự nhiên ≥10.000 view',vir,'video',virW,'manual'],['Lead hợp lệ',lead,'lead',5,'manual'],['Báo cáo và quản trị kênh',100,'%',5,'report','',1]]);
+ const social=(p,pg,v,im,seoW,ff,tf,vir,virW,lead,mod)=>K(p,[[`Quản trị Facebook ${pg[0]} Page và TikTok ${pg[1]} kênh`,100,'%',20,'manual'],['Lượt đăng video đa nền tảng',v,'lượt',15,'count','postv'],['Lượt đăng bài hình ảnh',im,'lượt',10,'count','posti'],['Bài SEO website',8,'bài',seoW,'count','seo'],['Điều phối livestream',20,'buổi',10,'count','live'],['Follower Facebook tăng mới',ff,'follower',10,'manual'],['Follower TikTok tăng mới',tf,'follower',10,'manual'],['Video tự nhiên ≥10.000 view',vir,'video',virW,'manual'],['Lead hợp lệ',lead,'lead',5,'manual'],['Báo cáo và quản trị kênh',100,'%',5,'report','',1],['Tham gia quay video / làm mẫu',mod,'video',0,'coopvid']]);
  const staff=[
   S('ceo',0,'Lê Quang Tuyến','Giám đốc điều hành (CEO)','ceo','QT','ALL',false,[]),
   S('tc',1,'Nguyễn Thị Nguyệt','Tài chính/KSNB','tc','QT','ALL',false,[]),
   S('des',2,'Nguyễn Huy Hoàng','Designer','nv','DES','ALL',true,K('des',[['Thiết kế bài đăng Social Media',40,'thiết kế',25,'count','design'],['Ảnh sản phẩm TMĐT',16,'thiết kế',20,'count','design'],['Banner chương trình bán hàng',8,'thiết kế',10,'count','design'],['Thumbnail video',8,'thiết kế',5,'count','design'],['POSM, catalogue, tài liệu đại lý',6,'thiết kế',10,'count','design'],['Đúng tiến độ',95,'%',10,'ontime','',1],['Chất lượng đạt nghiệm thu',95,'%',15,'quality','',1],['Lưu file nguồn đúng chuẩn',100,'%',5,'manual','',1]])),
   S('med',3,'Hoàng Văn Dưỡng','Media','nv','MED','ALL',true,K('med',[['Video ngắn truyền thông',26,'video',20,'count','video'],['Video sản phẩm/review',26,'video',25,'count','video'],['Bộ ảnh sản phẩm',8,'bộ',15,'count','photo'],['Video ≥10.000 view tự nhiên',5,'video',10,'manual'],['Hỗ trợ kỹ thuật livestream',12,'buổi',10,'count'],['Đúng tiến độ',95,'%',10,'ontime','',1],['Chất lượng đạt nghiệm thu',95,'%',5,'quality','',1],['Lưu tài nguyên',100,'%',5,'manual','',1]])),
-  S('soc1',4,'An Phương Anh','Social Media – phụ trách Lock&King','nv','SOC','LK',true,social('sl',[7,2],156,182,5,5000,4000,6,10,200)),
-  S('soc2',5,'Nguyễn Hà Anh','Social Media – phụ trách Takin','nv','SOC','TK',true,social('st',[3,3],104,78,10,3000,3000,4,5,100)),
+  S('soc1',4,'An Phương Anh','Social Media – phụ trách Lock&King','nv','SOC','LK',true,social('sl',[7,2],156,182,5,5000,4000,6,10,200,12)),
+  S('soc2',5,'Nguyễn Hà Anh','Social Media – phụ trách Takin','nv','SOC','TK',true,social('st',[3,3],104,78,10,3000,3000,4,5,100,8)),
   S('onl1',6,'Kiều Trung Đức','Online – Shopee','nv','ONL','ALL',false,K('od',[['Doanh số theo KPI kinh doanh',100,'%',35,'manual'],['Vận hành shop',100,'%',10,'manual'],['Video bán hàng',52,'video',10,'count'],['Tối ưu SKU',20,'SKU',10,'count'],['Tuyển Affiliate/KOC',50,'người',10,'manual'],['Affiliate có đơn',15,'người',10,'manual'],['Quảng cáo/chuyển đổi (theo duyệt)',100,'%',10,'manual'],['Báo cáo/phối hợp',100,'%',5,'report','',1]])),
   S('onl2',7,'Trần Tuấn Anh','Online – TikTok Shop','nv','ONL','ALL',false,K('ot',[['Doanh số theo KPI kinh doanh',100,'%',35,'manual'],['Vận hành shop',100,'%',10,'manual'],['Video bán hàng',52,'video',10,'count'],['Tối ưu SKU',20,'SKU',5,'count'],['Tuyển Affiliate/KOC',50,'người',15,'manual'],['Affiliate có đơn',15,'người',10,'manual'],['Live bán hàng',20,'buổi',10,'count'],['Báo cáo/phối hợp',100,'%',5,'report','',1]])),
   S('gt',8,'Nguyễn Quang Sáng','GT – kênh truyền thống','nv','GT','ALL',false,K('gt',[['Doanh số KPI',100,'%',35,'manual'],['Khảo sát điểm bán',30,'điểm',10,'count'],['Trưng bày thương hiệu',20,'điểm',15,'count'],['Triển khai POSM',20,'điểm',10,'count'],['Hỗ trợ đại lý online',10,'đại lý',10,'count'],['Bộ tư liệu thực tế',30,'bộ',10,'count'],['Báo cáo thị trường',4,'báo cáo',5,'count'],['Báo cáo/phối hợp',100,'%',5,'report','',1]]))
@@ -631,6 +631,7 @@ function workDays(P,upto){const [y,m]=P.split('-').map(Number);const n=new Date(
 function repRate(st,P){const key=bcKey(st);if(!key)return null;const days=workDays(P,TODAY).filter(d=>d<TODAY||D.bc[key+'|'+d]);if(!days.length)return null;const ok=days.filter(d=>{const r=D.bc[key+'|'+d];return r&&!r.late}).length;return ok/days.length*100}
 function autoVal(it,st,P){
  const own=tasksL().filter(t=>t.owner===st.id);
+ if(it.src==='coopvid')return tasksL().filter(t=>(t.coop||[]).includes(st.id)&&t.out==='video'&&D.nt[t.id]&&D.nt[t.id].pass&&ym(D.nt[t.id].at)===P).reduce((a,t)=>a+(+t.qty||1),0);
  if(it.src==='count')return own.filter(t=>t.kpi===it.id&&D.nt[t.id]&&D.nt[t.id].pass&&ym(D.nt[t.id].at)===P).reduce((a,t)=>a+(+t.qty||1),0);
  if(it.src==='ontime'){const end=workDays(P).slice(-1)[0]||P+'-31';const lim=TODAY<end?TODAY:end;const due=own.filter(t=>ym(t.due)===P&&t.due<=lim);if(!due.length)return null;return due.filter(t=>{const n=D.nt[t.id];return n&&n.pass&&(n.subAt||n.at)<=t.due}).length/due.length*100}
  if(it.src==='quality'){let a=0,b=0;own.forEach(t=>{const n=D.nt[t.id];(n&&n.hist||[]).forEach(h=>{if(ym(h.at)===P&&h.rub!==undefined){b++;if(h.pass)a++}})});return b?a/b*100:null}
@@ -841,7 +842,7 @@ function taskForm(t,pre){const isNew=!t;t=t||Object.assign({brand:'LK',type:'DES
   <label class="w">Brief / nội dung<textarea name="brief" maxlength="3000">${esc(t.brief)}</textarea></label>
   <label class="w">Tiêu chuẩn đầu ra<textarea name="std" maxlength="2000">${esc(t.std)}</textarea></label>
   <label>SKU liên quan<input name="sku" maxlength="200" value="${esc(t.sku)}"></label>
- </div><fieldset><legend>Người phối hợp</legend><div class="chk">${staffList().map(s=>`<label><input type="checkbox" name="coop" value="${esc(s.id)}"${(t.coop||[]).includes(s.id)?' checked':''}>${esc(s.name)}</label>`).join('')}</div></fieldset>`,footSave(),fd=>saveTask(fd,isNew?null:t));
+ </div><fieldset><legend>Người phối hợp <small class="mut">(việc quay video: tick người làm mẫu/tham gia quay để tự tính KPI cho họ)</small></legend><div class="chk">${staffList().map(s=>`<label><input type="checkbox" name="coop" value="${esc(s.id)}"${(t.coop||[]).includes(s.id)?' checked':''}>${esc(s.name)}</label>`).join('')}</div></fieldset>`,footSave(),fd=>saveTask(fd,isNew?null:t));
  const code=()=>{if(isNew)$('#f-code').value=nextCode($('#f-brand').value,$('#f-type').value)};
  const upd=()=>{const o=$('#f-owner').value;$('#f-kpi').innerHTML=kpiOpts(o,'');if(o){const s=stf(o);$('#f-type').value=TYPES[s.type]?s.type:'QT';$('#f-out').value=defOut(s.type);if(s.brand==='LK'||s.brand==='TK')$('#f-brand').value=s.brand}code()};
  $('#f-kind').addEventListener('change',()=>{const x=$('#f-kind').value==='extra';$('#f-catw').hidden=!x;$('#f-kpiw').hidden=x;if(x)$('#f-kpi').value=''});
